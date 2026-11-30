@@ -28,12 +28,12 @@ class VehiculoService implements VehiculoDAO
 
     public function update(int $id, Vehiculo $vehiculo): ?Vehiculo
     {
-        return $this->update($id, $vehiculo);
+        return $this->dao->update($id, $vehiculo);
     }
 
     public function delete(int $id): ?Vehiculo
     {
-        return $this->delete($id);
+        return $this->dao->delete($id);
     }
 
     public function reemplazarVehiculo(string $nombreVehiculoViejo, string $nombreVehiculoNuevo, float $precio)
