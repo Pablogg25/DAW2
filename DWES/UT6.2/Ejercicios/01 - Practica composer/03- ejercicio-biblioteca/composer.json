@@ -1,0 +1,17 @@
+{
+    "name": "alumno/ejercicio-biblioteca",
+    "authors": [
+        {
+            "name": "pablogg25",
+            "email": "pablontwich225@gmail.com"
+        }
+    ],
+    "require": {
+        "vlucas/phpdotenv": "^5.8"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    }
+}

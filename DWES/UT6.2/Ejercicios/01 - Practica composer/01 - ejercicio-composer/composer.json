@@ -1,0 +1,12 @@
+{
+    "name": "alumno/ejercicio-composer",
+    "authors": [
+        {
+            "name": "pablogg25",
+            "email": "pablontwich225@gmail.com"
+        }
+    ],
+    "require": {
+        "nesbot/carbon": "^3.15"
+    }
+}
