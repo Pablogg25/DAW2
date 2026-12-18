@@ -1,7 +1,7 @@
 # Simulacro de examen — UT06 Laravel 13: Academia de Cursos
 
-> **Duración orientativa:** 75–85 minutos  
-> **Entorno:** PHP 8.3+, Composer 2, Laravel 13, MySQL 8 / MariaDB, MySQL Workbench  
+> **Duración orientativa:** 75–85 minutos
+> **Entorno:** PHP 8.3+, Composer 2, Laravel 13, MySQL 8 / MariaDB, MySQL Workbench
 > **Objetivo:** Desarrollar una aplicación web de gestión de cursos, temas y matrículas combinando tablas importadas (**Database First**) y tablas creadas con migraciones (**Code First**).
 
 ---
@@ -54,23 +54,25 @@ simulacro-academia-laravel/
 **No crees migraciones ni seeders para estas dos tablas.** Obsérvalas bien en Workbench para detectar qué convenciones de Eloquent rompen:
 
 #### Tabla `temas`
-| Columna | Tipo | Detalles |
-| :--- | :--- | :--- |
-| `id` | `BIGINT UNSIGNED` | `PRIMARY KEY`, `AUTO_INCREMENT` |
-| `name` | `VARCHAR(60)` | `NOT NULL` |
-| `created_at` | `TIMESTAMP` | `NULL` |
-| `updated_at` | `TIMESTAMP` | `NULL` |
+
+| Columna        | Tipo                | Detalles                            |
+| :------------- | :------------------ | :---------------------------------- |
+| `id`         | `BIGINT UNSIGNED` | `PRIMARY KEY`, `AUTO_INCREMENT` |
+| `name`       | `VARCHAR(60)`     | `NOT NULL`                        |
+| `created_at` | `TIMESTAMP`       | `NULL`                            |
+| `updated_at` | `TIMESTAMP`       | `NULL`                            |
 
 Datos iniciales: `1` Backend · `2` Frontend · `3` Bases de datos
 
 #### Tabla `courses`
-| Columna | Tipo | Detalles |
-| :--- | :--- | :--- |
+
+| Columna        | Tipo                | Detalles                            |
+| :------------- | :------------------ | :---------------------------------- |
 | `referencia` | `BIGINT UNSIGNED` | `PRIMARY KEY`, `AUTO_INCREMENT` |
-| `title` | `VARCHAR(100)` | `NOT NULL` |
-| `price` | `DECIMAL(8,2)` | `NOT NULL` |
-| `created_at` | `TIMESTAMP` | `NULL` |
-| `updated_at` | `TIMESTAMP` | `NULL` |
+| `title`      | `VARCHAR(100)`    | `NOT NULL`                        |
+| `price`      | `DECIMAL(8,2)`    | `NOT NULL`                        |
+| `created_at` | `TIMESTAMP`       | `NULL`                            |
+| `updated_at` | `TIMESTAMP`       | `NULL`                            |
 
 Datos iniciales: `1` Desarrollo Web con PHP (`120.00`) · `2` Interfaces Modernas (`95.50`) · `3` Administración SQL (`80.00`)
 
@@ -81,20 +83,22 @@ Datos iniciales: `1` Desarrollo Web con PHP (`120.00`) · `2` Interfaces Moderna
 Crea **únicamente** estas dos migraciones y ejecútalas con `php artisan migrate`.
 
 #### 1. Tabla `enrollments` (matrículas — relación 1:N con `courses`)
-| Columna | Tipo | Restricciones |
-| :--- | :--- | :--- |
-| `id` | `BIGINT UNSIGNED` | `PRIMARY KEY`, `AUTO_INCREMENT` |
+
+| Columna               | Tipo                | Restricciones                                                                   |
+| :-------------------- | :------------------ | :------------------------------------------------------------------------------ |
+| `id`                | `BIGINT UNSIGNED` | `PRIMARY KEY`, `AUTO_INCREMENT`                                             |
 | `course_referencia` | `BIGINT UNSIGNED` | `NOT NULL`, `FOREIGN KEY` → `courses.referencia` (`ON DELETE CASCADE`) |
-| `student_name` | `VARCHAR(100)` | `NOT NULL` |
-| `enrolled_at` | `TIMESTAMP` | `NOT NULL` |
+| `student_name`      | `VARCHAR(100)`    | `NOT NULL`                                                                    |
+| `enrolled_at`       | `TIMESTAMP`       | `NOT NULL`                                                                    |
 
 * **Importante:** esta tabla **NO** lleva columnas `created_at` ni `updated_at`.
 
 #### 2. Tabla pivote `course_topic` (relación N:M entre `courses` y `temas`)
-| Columna | Tipo | Restricciones |
-| :--- | :--- | :--- |
+
+| Columna               | Tipo                | Restricciones                                                                   |
+| :-------------------- | :------------------ | :------------------------------------------------------------------------------ |
 | `course_referencia` | `BIGINT UNSIGNED` | `NOT NULL`, `FOREIGN KEY` → `courses.referencia` (`ON DELETE CASCADE`) |
-| `topic_id` | `BIGINT UNSIGNED` | `NOT NULL`, `FOREIGN KEY` → `temas.id` (`ON DELETE CASCADE`) |
+| `topic_id`          | `BIGINT UNSIGNED` | `NOT NULL`, `FOREIGN KEY` → `temas.id` (`ON DELETE CASCADE`)           |
 
 * **Clave primaria compuesta:** (`course_referencia`, `topic_id`).
 * **Importante:** esta tabla **NO** lleva columnas `created_at` ni `updated_at`.
@@ -142,18 +146,18 @@ Resultado esperado tras ejecutar `php artisan db:seed`: **5 filas** en `course_t
 
 Define las rutas necesarias para cumplir el contrato de las vistas Blade y compruébalas con `php artisan route:list`:
 
-| Verbo | URI | Acción | Nombre de ruta |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/` | Redirección a `/courses` | — |
-| `GET` | `/courses` | `CourseController@index` | `courses.index` |
-| `GET` | `/courses/create` | `CourseController@create` | `courses.create` |
-| `POST` | `/courses` | `CourseController@store` | `courses.store` |
-| `GET` | `/courses/{course}` | `CourseController@show` | `courses.show` |
-| `GET` | `/courses/{course}/edit` | `CourseController@edit` | `courses.edit` |
-| `PUT/PATCH` | `/courses/{course}` | `CourseController@update` | `courses.update` |
-| `DELETE` | `/courses/{course}` | `CourseController@destroy` | `courses.destroy` |
-| `POST` | `/courses/{course}/enroll` | `EnrollmentController@store` | `courses.enroll` |
-| `GET` | `/enrollments` | `EnrollmentController@index` | `enrollments.index` |
+| Verbo         | URI                          | Acción                        | Nombre de ruta        |
+| :------------ | :--------------------------- | :----------------------------- | :-------------------- |
+| `GET`       | `/`                        | Redirección a `/courses`    | —                    |
+| `GET`       | `/courses`                 | `CourseController@index`     | `courses.index`     |
+| `GET`       | `/courses/create`          | `CourseController@create`    | `courses.create`    |
+| `POST`      | `/courses`                 | `CourseController@store`     | `courses.store`     |
+| `GET`       | `/courses/{course}`        | `CourseController@show`      | `courses.show`      |
+| `GET`       | `/courses/{course}/edit`   | `CourseController@edit`      | `courses.edit`      |
+| `PUT/PATCH` | `/courses/{course}`        | `CourseController@update`    | `courses.update`    |
+| `DELETE`    | `/courses/{course}`        | `CourseController@destroy`   | `courses.destroy`   |
+| `POST`      | `/courses/{course}/enroll` | `EnrollmentController@store` | `courses.enroll`    |
+| `GET`       | `/enrollments`             | `EnrollmentController@index` | `enrollments.index` |
 
 *(Los 7 primeros corresponden a una única declaración de recurso.)*
 
@@ -162,6 +166,7 @@ Define las rutas necesarias para cumplir el contrato de las vistas Blade y compr
 ## 6. Controladores y validación
 
 ### `CourseController`
+
 Usa *Route Model Binding* con `Course $course` en los métodos de detalle, edición, actualización y borrado.
 
 * **`index()`:** obtiene los cursos ordenados alfabéticamente por `title` y devuelve la vista `courses.index` con la variable `$courses`.
@@ -173,15 +178,18 @@ Usa *Route Model Binding* con `Course $course` en los métodos de detalle, edici
 * **`destroy(Course $course)`:** elimina el curso (sus matrículas y filas en `course_topic` deben caer automáticamente por `ON DELETE CASCADE`) y redirige a `courses.index` con mensaje flash `'message'`.
 
 **Reglas de validación para `store()` y `update()`:**
+
 * `title`: obligatorio, cadena de texto, mínimo **3** caracteres, máximo **100**.
 * `price`: obligatorio, numérico, mínimo **0**.
 * `topics`: opcional (`nullable`), array.
 
 ### `EnrollmentController`
+
 * **`index()`:** obtiene todas las matrículas ordenadas por `enrolled_at` de la más reciente a la más antigua y devuelve `enrollments.index` con `$enrollments`.
 * **`store(Request $request, Course $course)`:** valida, registra la matrícula usando la clave primaria correcta del curso (`referencia`) y la fecha/hora actual, y redirige a `courses.index` con mensaje flash `'message'`.
 
 **Reglas de validación para `store()`:**
+
 * `student_name`: obligatorio, cadena de texto, mínimo **2** caracteres, máximo **100**.
 
 ---
